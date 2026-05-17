@@ -6,12 +6,8 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Feedvine | Donor Dashboard</title>
-
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-
-    <!-- External CSS -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/donor_dashboard.css"/>
 </head>
 <body>
@@ -19,42 +15,32 @@
 <!-- ===================== SIDEBAR ===================== -->
 <aside class="sidebar">
     <div class="sidebar-brand">Feedvine Portal</div>
-
     <p class="sidebar-section-label">Donor Account</p>
-
     <nav class="sidebar-nav">
         <a href="${pageContext.request.contextPath}/donor/dashboard" class="nav-link active">
-            <span class="material-symbols-outlined">grid_view</span>
-            <span>Dashboard</span>
+            <span class="material-symbols-outlined">grid_view</span><span>Dashboard</span>
         </a>
         <a href="${pageContext.request.contextPath}/donor/donations" class="nav-link">
-            <span class="material-symbols-outlined">volunteer_activism</span>
-            <span>Donations</span>
+            <span class="material-symbols-outlined">volunteer_activism</span><span>Donations</span>
         </a>
         <a href="${pageContext.request.contextPath}/donor/shelters" class="nav-link">
-            <span class="material-symbols-outlined">home_health</span>
-            <span>Shelters</span>
+            <span class="material-symbols-outlined">home_health</span><span>Shelters</span>
         </a>
         <a href="${pageContext.request.contextPath}/donor/logistics" class="nav-link">
-            <span class="material-symbols-outlined">local_shipping</span>
-            <span>Logistics</span>
+            <span class="material-symbols-outlined">local_shipping</span><span>Logistics</span>
         </a>
         <a href="${pageContext.request.contextPath}/donor/settings" class="nav-link">
-            <span class="material-symbols-outlined">settings</span>
-            <span>Settings</span>
+            <span class="material-symbols-outlined">settings</span><span>Settings</span>
         </a>
     </nav>
-
     <div class="sidebar-footer">
         <button class="btn-new-donation"
                 onclick="location.href='${pageContext.request.contextPath}/donor/donations/new'">
-            <span class="material-symbols-outlined">add_circle</span>
-            New Donation
+            <span class="material-symbols-outlined">add_circle</span>New Donation
         </button>
         <a href="${pageContext.request.contextPath}/logout" class="nav-link nav-link-logout">
-        <span class="material-symbols-outlined">logout</span>
-        <span>Logout</span>
-    </a>
+            <span class="material-symbols-outlined">logout</span><span>Logout</span>
+        </a>
     </div>
 </aside>
 
@@ -64,29 +50,32 @@
     <!-- Top App Bar -->
     <header class="topbar">
         <div>
-            <!-- Greet donor by name from session/controller -->
-            <h1 class="topbar-title">
-                Welcome back, ${not empty donorName ? donorName : 'Sarah'}
-            </h1>
+            <h1 class="topbar-title">Welcome back, ${donorName}</h1>
         </div>
         <div class="topbar-right">
             <div class="topbar-user">
                 <div class="topbar-user-info">
-                    <p class="topbar-user-name">${not empty donorFullName ? donorFullName : 'Sarah Mitchell'}</p>
-                    <p class="topbar-user-role">${not empty donorTier ? donorTier : 'Premium Donor'}</p>
+                    <p class="topbar-user-name">${donorFullName}</p>
+                    <p class="topbar-user-role">${donorTier}</p>
                 </div>
-                <img
-                    class="topbar-avatar"
-                    src="${pageContext.request.contextPath}/images/donor_avatar.jpg"
-                    alt="Donor Profile"
-                    onerror="this.src='https://ui-avatars.com/api/?name=Sarah+Mitchell&background=006b30&color=fff'"
-                />
+                <img class="topbar-avatar"
+                     src="${pageContext.request.contextPath}/images/donor_avatar.jpg"
+                     alt="Donor Profile"
+                     onerror="this.src='https://ui-avatars.com/api/?name=${donorFullName}&background=006b30&color=fff'"/>
             </div>
         </div>
     </header>
 
     <!-- ===================== PAGE CONTENT ===================== -->
     <div class="page-content">
+
+        <!-- DB error banner -->
+        <c:if test="${not empty dbError}">
+        <div style="background:#fef2f2;border:1px solid #fecaca;color:#dc2626;border-radius:.6rem;
+                    padding:.75rem 1rem;margin-bottom:1.5rem;font-size:.9rem;">
+            ${dbError}
+        </div>
+        </c:if>
 
         <!-- ---- Section: My Impact ---- -->
         <section>
@@ -103,7 +92,7 @@
                 <div class="bento-card primary-card">
                     <span class="material-symbols-outlined bento-icon">eco</span>
                     <div>
-                        <p class="bento-value">${not empty totalFoodSaved ? totalFoodSaved : '1,240'} kg</p>
+                        <p class="bento-value">${totalFoodSaved} kg</p>
                         <p class="bento-label">Total Food Saved</p>
                     </div>
                 </div>
@@ -112,32 +101,28 @@
                 <div class="bento-card secondary-card">
                     <span class="material-symbols-outlined bento-icon">group</span>
                     <div>
-                        <p class="bento-value">${not empty familiesHelped ? familiesHelped : '412'}</p>
+                        <p class="bento-value">${familiesHelped}</p>
                         <p class="bento-label">Families Helped</p>
                     </div>
                 </div>
 
                 <!-- Next Milestone -->
                 <div class="bento-card milestone-card">
-                    <div style="position:relative; z-index:1; height:100%; display:flex; flex-direction:column; justify-content:center;">
+                    <div style="position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;">
                         <p class="milestone-label">Next Milestone</p>
-                        <p class="milestone-title">
-                            ${not empty nextMilestone ? nextMilestone : 'Silver Badge Donor'}
-                        </p>
+                        <p class="milestone-title">${nextMilestone}</p>
                         <div class="milestone-progress-wrap">
                             <div class="milestone-progress-bar"
-                                 style="width: ${not empty milestoneProgress ? milestoneProgress : '80'}%"></div>
+                                 style="width:${milestoneProgress}%"></div>
                         </div>
                         <p class="milestone-progress-text">
-                            ${not empty milestoneProgress ? milestoneProgress : '80'}% progress towards your next impact badge.
+                            ${milestoneProgress}% progress towards your next impact badge.
                         </p>
                     </div>
-                    <img
-                        class="milestone-bg-img"
-                        src="${pageContext.request.contextPath}/images/fresh_vegetables.jpg"
-                        alt="Impact background"
-                        onerror="this.style.display='none'"
-                    />
+                    <img class="milestone-bg-img"
+                         src="${pageContext.request.contextPath}/images/fresh_vegetables.jpg"
+                         alt="Impact background"
+                         onerror="this.style.display='none'"/>
                 </div>
 
             </div><!-- /bento-grid -->
@@ -150,7 +135,7 @@
                 <button class="btn-view-all"
                         onclick="location.href='${pageContext.request.contextPath}/donor/donations'">
                     View All
-                    <span class="material-symbols-outlined" style="font-size:0.875rem;">arrow_forward</span>
+                    <span class="material-symbols-outlined" style="font-size:.875rem;">arrow_forward</span>
                 </button>
             </div>
 
@@ -158,13 +143,13 @@
 
                 <c:choose>
                     <c:when test="${not empty activeListings}">
-                        <c:forEach var="listing" items="${activeListings}">
+                        <c:forEach var="listing" items="${activeListings}" end="3">
                             <div class="listing-card">
                                 <div class="listing-card-img-wrap">
                                     <img class="listing-card-img"
-                                         src="${pageContext.request.contextPath}/images/listings/${listing.imageFile}"
+                                         src="${pageContext.request.contextPath}/images/listings/${not empty listing.imageFile ? listing.imageFile : 'placeholder.jpg'}"
                                          alt="${listing.title}"
-                                         onerror="this.src='${pageContext.request.contextPath}/images/placeholder_food.jpg'"/>
+                                         onerror="this.src='https://placehold.co/400x192/dcfce7/006b30?text=${listing.category}'"/>
                                     <span class="listing-status-badge">Active</span>
                                 </div>
                                 <div class="listing-card-body">
@@ -182,17 +167,12 @@
                                                 <span class="tag-nonperishable">Non-Perishable</span>
                                                 <span class="listing-expiry">
                                                     <span class="material-symbols-outlined">inventory</span>
-                                                    ${listing.quantity} units
+                                                    ${listing.quantity} ${listing.quantityUnit}
                                                 </span>
                                             </c:otherwise>
                                         </c:choose>
                                     </div>
                                     <div class="listing-card-footer">
-                                        <button class="btn-edit"
-                                                onclick="location.href='${pageContext.request.contextPath}/donor/donations/edit?id=${listing.id}'">
-                                            <span class="material-symbols-outlined">edit</span>
-                                            Edit
-                                        </button>
                                         <button class="btn-mark-claimed"
                                                 onclick="location.href='${pageContext.request.contextPath}/donor/donations/claim?id=${listing.id}'">
                                             Mark Claimed
@@ -203,57 +183,11 @@
                         </c:forEach>
                     </c:when>
                     <c:otherwise>
-                        <%-- Static fallback cards --%>
-                        <div class="listing-card">
-                            <div class="listing-card-img-wrap">
-                                <img class="listing-card-img"
-                                     src="${pageContext.request.contextPath}/images/mixed_produce.jpg"
-                                     alt="Mixed Fresh Produce"
-                                     onerror="this.src='https://placehold.co/400x192/dcfce7/006b30?text=Fresh+Produce'"/>
-                                <span class="listing-status-badge">Active</span>
-                            </div>
-                            <div class="listing-card-body">
-                                <h3 class="listing-title">Mixed Fresh Produce</h3>
-                                <div class="listing-meta">
-                                    <span class="tag-perishable">Perishable</span>
-                                    <span class="listing-expiry">
-                                        <span class="material-symbols-outlined">schedule</span>
-                                        Expires in 2d
-                                    </span>
-                                </div>
-                                <div class="listing-card-footer">
-                                    <button class="btn-edit">
-                                        <span class="material-symbols-outlined">edit</span> Edit
-                                    </button>
-                                    <button class="btn-mark-claimed">Mark Claimed</button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="listing-card">
-                            <div class="listing-card-img-wrap">
-                                <img class="listing-card-img"
-                                     src="${pageContext.request.contextPath}/images/canned_goods.jpg"
-                                     alt="Bulk Canned Goods"
-                                     onerror="this.src='https://placehold.co/400x192/f1f5f9/475569?text=Canned+Goods'"/>
-                                <span class="listing-status-badge">Active</span>
-                            </div>
-                            <div class="listing-card-body">
-                                <h3 class="listing-title">Bulk Canned Goods</h3>
-                                <div class="listing-meta">
-                                    <span class="tag-nonperishable">Non-Perishable</span>
-                                    <span class="listing-expiry">
-                                        <span class="material-symbols-outlined">inventory</span>
-                                        45 units
-                                    </span>
-                                </div>
-                                <div class="listing-card-footer">
-                                    <button class="btn-edit">
-                                        <span class="material-symbols-outlined">edit</span> Edit
-                                    </button>
-                                    <button class="btn-mark-claimed">Mark Claimed</button>
-                                </div>
-                            </div>
+                        <!-- Empty state -->
+                        <div style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:#94a3b8;">
+                            <span class="material-symbols-outlined" style="font-size:3rem; display:block; margin-bottom:.5rem;">inventory_2</span>
+                            <p style="font-weight:600; color:#475569;">No active listings</p>
+                            <p style="font-size:.875rem;">Post a donation to see it here.</p>
                         </div>
                     </c:otherwise>
                 </c:choose>
@@ -276,8 +210,8 @@
             <div class="history-header">
                 <h2 class="section-title">Recent Donation History</h2>
                 <button class="btn-download"
-                        onclick="location.href='${pageContext.request.contextPath}/donor/donations/report'">
-                    Download Report
+                        onclick="location.href='${pageContext.request.contextPath}/donor/donations'">
+                    View All Donations
                 </button>
             </div>
 
@@ -298,24 +232,26 @@
                                 <c:forEach var="d" items="${donationHistory}">
                                     <tr>
                                         <td>
-                                            <p class="item-name">${d.itemName}</p>
-                                            <p class="item-sub">${d.itemSubtitle}</p>
+                                            <p class="item-name">${d.title}</p>
+                                            <p class="item-sub">${not empty d.category ? d.category : ''}</p>
                                         </td>
-                                        <td style="color:#475569;">${d.shelterName}</td>
-                                        <td style="color:#475569;">${d.date}</td>
-                                        <td style="color:#475569; font-weight:600;">${d.weight} kg</td>
+                                        <td style="color:#475569;">
+                                            ${not empty d.shelterName ? d.shelterName : '—'}
+                                        </td>
+                                        <td style="color:#475569;">${d.formattedDate}</td>
+                                        <td style="color:#475569; font-weight:600;">
+                                            ${d.quantity} ${d.quantityUnit}
+                                        </td>
                                         <td>
                                             <c:choose>
                                                 <c:when test="${d.status eq 'COMPLETED'}">
                                                     <span class="status-completed">
-                                                        <span class="status-dot-green"></span>
-                                                        Completed
+                                                        <span class="status-dot-green"></span>Completed
                                                     </span>
                                                 </c:when>
                                                 <c:otherwise>
                                                     <span class="status-transit">
-                                                        <span class="status-dot-orange"></span>
-                                                        In Transit
+                                                        <span class="status-dot-orange"></span>Claimed
                                                     </span>
                                                 </c:otherwise>
                                             </c:choose>
@@ -324,50 +260,9 @@
                                 </c:forEach>
                             </c:when>
                             <c:otherwise>
-                                <%-- Static fallback rows --%>
                                 <tr>
-                                    <td>
-                                        <p class="item-name">Artisan Bakery Goods</p>
-                                        <p class="item-sub">Pastries, Sourdough</p>
-                                    </td>
-                                    <td style="color:#475569;">Downtown Hope Center</td>
-                                    <td style="color:#475569;">Oct 24, 2024</td>
-                                    <td style="color:#475569; font-weight:600;">12 kg</td>
-                                    <td>
-                                        <span class="status-completed">
-                                            <span class="status-dot-green"></span>
-                                            Completed
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <p class="item-name">Dairy &amp; Eggs Bundle</p>
-                                        <p class="item-sub">Milk, Greek Yogurt</p>
-                                    </td>
-                                    <td style="color:#475569;">Sunshine Family Home</td>
-                                    <td style="color:#475569;">Oct 21, 2024</td>
-                                    <td style="color:#475569; font-weight:600;">8.5 kg</td>
-                                    <td>
-                                        <span class="status-completed">
-                                            <span class="status-dot-green"></span>
-                                            Completed
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <p class="item-name">Summer Fruit Crate</p>
-                                        <p class="item-sub">Peaches, Berries</p>
-                                    </td>
-                                    <td style="color:#475569;">Grace Street Pantry</td>
-                                    <td style="color:#475569;">Oct 18, 2024</td>
-                                    <td style="color:#475569; font-weight:600;">15 kg</td>
-                                    <td>
-                                        <span class="status-transit">
-                                            <span class="status-dot-orange"></span>
-                                            In Transit
-                                        </span>
+                                    <td colspan="5" style="text-align:center; color:#94a3b8; padding:2rem;">
+                                        No completed donations yet. Start donating to see your history here.
                                     </td>
                                 </tr>
                             </c:otherwise>

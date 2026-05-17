@@ -21,11 +21,15 @@
     <div class="sidebar-brand">Feedvine Portal</div>
 
     <nav class="sidebar-nav">
+        <a href="${pageContext.request.contextPath}/shelter/dashboard" class="nav-link active">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span>Dashboard</span>
+        </a>
         <a href="${pageContext.request.contextPath}/shelter/find" class="nav-link">
             <span class="material-symbols-outlined">search</span>
             <span>Find Food</span>
         </a>
-        <a href="${pageContext.request.contextPath}/shelter/claims" class="nav-link active">
+        <a href="${pageContext.request.contextPath}/shelter/claims" class="nav-link">
             <span class="material-symbols-outlined">inventory_2</span>
             <span>My Claims</span>
         </a>
@@ -48,9 +52,8 @@
             onerror="this.src='https://ui-avatars.com/api/?name=Community+Kitchen&background=006b30&color=fff'"
         />
         <div>
-            <!-- Pull from session: ${sessionScope.shelterName} -->
-            <p class="sidebar-user-name">${not empty shelterName ? shelterName : 'Community Kitchen'}</p>
-            <p class="sidebar-user-role">${not empty shelterTier ? shelterTier : 'Tier 2 Shelter'}</p>
+            <p class="sidebar-user-name">${not empty shelterUserName ? shelterUserName : sessionScope.userName}</p>
+            <p class="sidebar-user-role">${not empty shelterName ? shelterName : 'Registered Shelter'}</p>
         </div>
     </div>
     <a href="${pageContext.request.contextPath}/logout" class="nav-link nav-link-logout">
@@ -66,9 +69,8 @@
     <header class="topbar">
         <div>
             <h1 class="topbar-title">Shelter Dashboard</h1>
-            <!-- Pull from controller: ${activeClaimsCount} -->
             <p class="topbar-subtitle">
-                Managing ${not empty activeClaimsCount ? activeClaimsCount : '4'} active claims today
+                Managing ${activeClaimsCount} active claims today
             </p>
         </div>
 
@@ -76,7 +78,9 @@
             <div style="position:relative;">
                 <button class="notif-btn" title="Notifications">
                     <span class="material-symbols-outlined">notifications</span>
-                    <span class="notif-badge"></span>
+                    <c:if test="${unreadNotificationCount gt 0}">
+                        <span class="notif-badge"></span>
+                    </c:if>
                 </button>
             </div>
 
@@ -90,6 +94,17 @@
 
     <!-- ===================== PAGE SECTIONS ===================== -->
     <div class="page-section">
+        <c:if test="${not empty dbError}">
+            <div class="alert error">${dbError}</div>
+        </c:if>
+        <c:if test="${not empty sessionScope.flashSuccess}">
+            <div class="alert success">${sessionScope.flashSuccess}</div>
+            <c:remove var="flashSuccess" scope="session"/>
+        </c:if>
+        <c:if test="${not empty sessionScope.flashError}">
+            <div class="alert error">${sessionScope.flashError}</div>
+            <c:remove var="flashError" scope="session"/>
+        </c:if>
 
         <!-- ---- Current Claims Section ---- -->
         <div>
@@ -109,7 +124,7 @@
                                 <div class="claim-img-wrap">
                                     <img
                                         class="claim-img"
-                                        src="${pageContext.request.contextPath}/images/claims/${claim.imageFile}"
+                                        src="${pageContext.request.contextPath}/images/claims/${not empty claim.imageFile ? claim.imageFile : 'placeholder_food.jpg'}"
                                         alt="${claim.title}"
                                         onerror="this.src='${pageContext.request.contextPath}/images/placeholder_food.jpg'"
                                     />
@@ -119,6 +134,7 @@
                                         <div>
                                             <h3 class="claim-title">${claim.title}</h3>
                                             <p class="claim-donor">Donor: ${claim.donorName}</p>
+                                            <p class="claim-donor">Pickup: ${claim.pickupAddress}</p>
                                         </div>
                                         <div>
                                             <p class="claim-timer-label">Expires In</p>
@@ -128,82 +144,22 @@
                                     <div class="claim-footer">
                                         <div class="claim-tags">
                                             <span class="claim-tag primary">${claim.category}</span>
-                                            <span class="claim-tag muted">${claim.weight} KG</span>
+                                            <span class="claim-tag muted">${claim.quantityLabel}</span>
                                         </div>
-                                        <button class="btn-collected"
-                                                onclick="location.href='${pageContext.request.contextPath}/shelter/claims/collect?id=${claim.id}'">
-                                            Mark Collected
-                                        </button>
+                                        <form method="post" action="${pageContext.request.contextPath}/shelter/claims/collect">
+                                            <input type="hidden" name="id" value="${claim.donationId}"/>
+                                            <button class="btn-collected" type="submit">Mark Collected</button>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
                         </c:forEach>
                     </c:when>
                     <c:otherwise>
-                        <%-- Static fallback cards --%>
-
-                        <!-- Claim Card 1 -->
-                        <div class="claim-card">
-                            <div class="claim-img-wrap">
-                                <img
-                                    class="claim-img"
-                                    src="${pageContext.request.contextPath}/images/organic_produce.jpg"
-                                    alt="Fresh Vegetables"
-                                    onerror="this.src='https://placehold.co/128x128/dcfce7/006b30?text=Produce'"
-                                />
-                            </div>
-                            <div class="claim-body">
-                                <div class="claim-header">
-                                    <div>
-                                        <h3 class="claim-title">Organic Produce Mix</h3>
-                                        <p class="claim-donor">Donor: Whole Foods Market</p>
-                                    </div>
-                                    <div>
-                                        <p class="claim-timer-label">Expires In</p>
-                                        <p class="claim-timer-value">02:45:12</p>
-                                    </div>
-                                </div>
-                                <div class="claim-footer">
-                                    <div class="claim-tags">
-                                        <span class="claim-tag primary">Perishable</span>
-                                        <span class="claim-tag muted">25 KG</span>
-                                    </div>
-                                    <button class="btn-collected">Mark Collected</button>
-                                </div>
-                            </div>
+                        <div class="empty-state">
+                            <span class="material-symbols-outlined">inventory_2</span>
+                            <p>No active claims right now.</p>
                         </div>
-
-                        <!-- Claim Card 2 -->
-                        <div class="claim-card">
-                            <div class="claim-img-wrap">
-                                <img
-                                    class="claim-img"
-                                    src="${pageContext.request.contextPath}/images/artisan_breads.jpg"
-                                    alt="Assorted Bakery Items"
-                                    onerror="this.src='https://placehold.co/128x128/fef9c3/92400e?text=Bakery'"
-                                />
-                            </div>
-                            <div class="claim-body">
-                                <div class="claim-header">
-                                    <div>
-                                        <h3 class="claim-title">Assorted Artisanal Breads</h3>
-                                        <p class="claim-donor">Donor: Daily Grains Bakery</p>
-                                    </div>
-                                    <div>
-                                        <p class="claim-timer-label">Expires In</p>
-                                        <p class="claim-timer-value">00:52:10</p>
-                                    </div>
-                                </div>
-                                <div class="claim-footer">
-                                    <div class="claim-tags">
-                                        <span class="claim-tag primary">Bakery</span>
-                                        <span class="claim-tag muted">12 KG</span>
-                                    </div>
-                                    <button class="btn-collected">Mark Collected</button>
-                                </div>
-                            </div>
-                        </div>
-
                     </c:otherwise>
                 </c:choose>
             </div><!-- /claims-grid -->
@@ -241,11 +197,11 @@
                                         <td>
                                             <div class="item-cell">
                                                 <div class="item-icon-wrap ${h.status eq 'CANCELLED' ? 'error-bg' : 'success-bg'}">
-                                                    <span class="material-symbols-outlined">
+                                                <span class="material-symbols-outlined">
                                                         ${h.status eq 'CANCELLED' ? 'error_outline' : 'inventory'}
                                                     </span>
                                                 </div>
-                                                <span class="item-name ${h.status eq 'CANCELLED' ? 'muted' : ''}">${h.itemName}</span>
+                                                <span class="item-name ${h.status eq 'CANCELLED' ? 'muted' : ''}">${h.title}</span>
                                             </div>
                                         </td>
                                         <td style="color: ${h.status eq 'CANCELLED' ? '#94a3b8' : '#475569'}; font-size:0.875rem;">
@@ -255,14 +211,14 @@
                                             ${h.completedDate}
                                         </td>
                                         <td style="color: ${h.status eq 'CANCELLED' ? '#94a3b8' : '#475569'};">
-                                            ${h.weight} KG
+                                            ${h.quantityLabel}
                                         </td>
                                         <td class="text-right">
                                             <c:choose>
-                                                <c:when test="${h.status eq 'SUCCESS'}">
+                                                <c:when test="${h.successful}">
                                                     <span class="status-badge success">
                                                         <span class="material-symbols-outlined">check_circle</span>
-                                                        SUCCESS
+                                                        COMPLETED
                                                     </span>
                                                 </c:when>
                                                 <c:otherwise>
@@ -274,60 +230,8 @@
                                 </c:forEach>
                             </c:when>
                             <c:otherwise>
-                                <%-- Static fallback rows --%>
                                 <tr>
-                                    <td>
-                                        <div class="item-cell">
-                                            <div class="item-icon-wrap success-bg">
-                                                <span class="material-symbols-outlined">inventory</span>
-                                            </div>
-                                            <span class="item-name">Canned Goods Bundle (50ct)</span>
-                                        </div>
-                                    </td>
-                                    <td style="color:#475569;">Local Mart Express</td>
-                                    <td style="color:#475569; font-size:0.875rem;">Oct 24, 2024 &bull; 14:30</td>
-                                    <td style="color:#475569;">18.5 KG</td>
-                                    <td class="text-right">
-                                        <span class="status-badge success">
-                                            <span class="material-symbols-outlined">check_circle</span>
-                                            SUCCESS
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="item-cell">
-                                            <div class="item-icon-wrap success-bg">
-                                                <span class="material-symbols-outlined">restaurant</span>
-                                            </div>
-                                            <span class="item-name">Prepared Lunch Trays</span>
-                                        </div>
-                                    </td>
-                                    <td style="color:#475569;">Skyline Catering</td>
-                                    <td style="color:#475569; font-size:0.875rem;">Oct 23, 2024 &bull; 11:15</td>
-                                    <td style="color:#475569;">42.0 KG</td>
-                                    <td class="text-right">
-                                        <span class="status-badge success">
-                                            <span class="material-symbols-outlined">check_circle</span>
-                                            SUCCESS
-                                        </span>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="item-cell">
-                                            <div class="item-icon-wrap error-bg">
-                                                <span class="material-symbols-outlined">error_outline</span>
-                                            </div>
-                                            <span class="item-name muted">Dairy Surplus Package</span>
-                                        </div>
-                                    </td>
-                                    <td style="color:#94a3b8; font-size:0.875rem;">Fresh Dairy Co.</td>
-                                    <td style="color:#94a3b8; font-size:0.875rem;">Oct 22, 2024 &bull; 09:00</td>
-                                    <td style="color:#94a3b8;">10.0 KG</td>
-                                    <td class="text-right">
-                                        <span class="status-badge cancelled">CANCELLED</span>
-                                    </td>
+                                    <td colspan="5" class="empty-table-cell">No completed claims yet.</td>
                                 </tr>
                             </c:otherwise>
                         </c:choose>
@@ -341,8 +245,7 @@
 </div><!-- /main-content -->
 
 <!-- ===================== FLOATING NOTIFICATION ===================== -->
-<%-- Control visibility from controller: ${showNearbyAlert} --%>
-<c:if test="${showNearbyAlert ne 'false'}">
+<c:if test="${showNearbyAlert}">
 <div class="floating-notifications" id="floatingAlerts">
     <div class="notif-toast" id="nearbyAlert">
         <div class="notif-toast-icon">
@@ -351,7 +254,6 @@
         <div style="flex:1;">
             <p class="notif-toast-title">New listing near you!</p>
             <p class="notif-toast-desc">
-                <%-- Pull from controller: ${nearbyListing} --%>
                 "${not empty nearbyListingTitle ? nearbyListingTitle : '15kg Fresh Fruit'}"
                 available
                 ${not empty nearbyDistance ? nearbyDistance : '0.8 miles'}

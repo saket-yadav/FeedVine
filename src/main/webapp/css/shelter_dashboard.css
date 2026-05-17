@@ -276,6 +276,25 @@ a { text-decoration: none; color: inherit; }
     flex: 1;
 }
 
+.alert {
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.alert.success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert.error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
 /* ================================================
    SECTION HEADER
    ================================================ */
@@ -359,6 +378,26 @@ a { text-decoration: none; color: inherit; }
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 1.5rem;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    min-height: 160px;
+    background-color: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.empty-state .material-symbols-outlined {
+    color: var(--color-primary);
+    font-size: 2rem;
 }
 
 /* ---- Claim Card ---- */
@@ -540,6 +579,13 @@ a { text-decoration: none; color: inherit; }
     vertical-align: middle;
     font-size: 0.875rem;
     color: #475569;
+}
+
+.empty-table-cell {
+    text-align: center;
+    color: #64748b;
+    font-weight: 600;
+    padding: 2rem 1.5rem !important;
 }
 
 .text-right { text-align: right; }

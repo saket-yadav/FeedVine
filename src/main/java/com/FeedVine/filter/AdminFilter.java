@@ -5,7 +5,7 @@ import jakarta.servlet.*;
 import jakarta.servlet.annotation.WebFilter;
 import jakarta.servlet.http.*;
 
-@WebFilter("/admin/dashboard")
+@WebFilter("/admin/*")
 public class AdminFilter implements Filter {
 
     @Override

@@ -1,5 +1,5 @@
 package com.FeedVine.dao;
-
+import com.FeedVine.config.DBConnection;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;

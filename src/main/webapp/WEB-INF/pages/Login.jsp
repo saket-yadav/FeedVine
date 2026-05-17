@@ -170,8 +170,8 @@
 							<label class="remember-label"> <input
 								class="remember-check" type="checkbox" name="rememberMe"
 								value="true" /> Keep me signed in
-							</label> <a class="forgot-link"
-								href="${pageContext.request.contextPath}/forgot-password">
+							</label> <a class="forgot-link" id="forgot-link"
+								href="${pageContext.request.contextPath}/forgot-password?role=donor">
 								Forgot Password? </a>
 						</div>
 
@@ -254,16 +254,20 @@
       var secField = document.getElementById('security-field');
       var adminNotice = document.getElementById('admin-notice');
       var secInput = document.getElementById('securityCode');
+      var forgotLink = document.getElementById('forgot-link');
 
       if (cfg.showAdmin) {
         secField.classList.add('visible');
         adminNotice.classList.add('visible');
         secInput.required = true;
+        forgotLink.style.display = 'none';
       } else {
         secField.classList.remove('visible');
         adminNotice.classList.remove('visible');
         secInput.required = false;
         secInput.value = '';
+        forgotLink.style.display = '';
+        forgotLink.href = '${pageContext.request.contextPath}/forgot-password?role=' + role;
       }
 
       heading.classList.remove('switching');

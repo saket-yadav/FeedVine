@@ -1,4 +1,5 @@
 package com.FeedVine.dao;
+import com.FeedVine.config.DBConnection;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -51,6 +52,15 @@ public class LoginDAO {
                 s.setPhone(rs.getString("phone"));
                 s.setCity(rs.getString("city"));
                 s.setShelterName(rs.getString("shelter_name"));
+                s.setShelterType(rs.getString("shelter_type"));
+                int capacity = rs.getInt("capacity");
+                s.setCapacity(rs.wasNull() ? null : capacity);
+                int mealsPerDay = rs.getInt("meals_per_day");
+                s.setMealsPerDay(rs.wasNull() ? null : mealsPerDay);
+                s.setOperatingHours(rs.getString("operating_hours"));
+                s.setRegNumber(rs.getString("reg_number"));
+                s.setAddress(rs.getString("address"));
+                s.setFoodPreferences(rs.getString("food_preferences"));
                 return s;
             }
         }

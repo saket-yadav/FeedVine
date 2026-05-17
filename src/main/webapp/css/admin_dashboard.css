@@ -320,6 +320,26 @@ a {
     min-height: 100vh;
 }
 
+.alert {
+    border-radius: 0.5rem;
+    padding: 0.875rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+}
+
+.alert.success {
+    background-color: #f0fdf4;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.alert.error {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
 /* ================================================
    STATS GRID
    ================================================ */
@@ -467,6 +487,13 @@ a {
 .data-table td {
     padding: 1rem 1.5rem;
     vertical-align: middle;
+}
+
+.empty-table-cell {
+    text-align: center;
+    color: #64748b;
+    font-weight: 600;
+    padding: 2rem 1.5rem !important;
 }
 
 .entity-cell {
@@ -764,6 +791,76 @@ a {
     gap: 1rem;
 }
 
+.metric-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.metric-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background-color: var(--color-surface);
+    border: 1px solid #f1f5f9;
+    border-radius: 0.5rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.metric-row strong {
+    color: var(--color-on-background);
+}
+
+.users-header {
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.admin-filter-form {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.admin-search,
+.admin-select {
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    background-color: #ffffff;
+    color: var(--color-on-background);
+}
+
+.admin-search {
+    min-width: 240px;
+}
+
+.btn-danger {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: #fee2e2;
+}
+
+.analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
 /* Insights Grid */
 .insights-grid {
     display: grid;
@@ -1011,6 +1108,7 @@ a {
     .stats-grid    { grid-template-columns: 1fr; }
     .middle-row    { grid-template-columns: 1fr; }
     .bottom-row    { grid-template-columns: 1fr; }
+    .analytics-grid { grid-template-columns: 1fr; }
     .insights-grid { grid-template-columns: 1fr; }
     .ai-engine-card { grid-column: span 1; }
     .footer-grid   { grid-template-columns: 1fr 1fr; }

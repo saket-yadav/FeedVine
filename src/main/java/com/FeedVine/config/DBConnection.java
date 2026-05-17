@@ -1,4 +1,4 @@
-package com.FeedVine.dao;
+package com.FeedVine.config;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
